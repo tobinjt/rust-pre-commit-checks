@@ -1,4 +1,13 @@
 # keep-sorted start
+- id: cargo-audit
+  name: Run `cargo audit`
+  language: system
+  stages:
+  - pre-push
+  always_run: true
+  types_or: [cargo, cargo-lock, rust]
+  entry: cargo audit
+  pass_filenames: false
 - id: cargo-check
   name: Run `cargo check`
   language: system

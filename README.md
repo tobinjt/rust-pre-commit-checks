@@ -9,6 +9,7 @@ Rust checks for <http://pre-commit.com/>
 - [Dependencies](#dependencies)
 - [Workspaces](#workspaces)
 - [Hooks](#hooks)
+  - [cargo-audit](#cargo-audit)
   - [cargo-check](#cargo-check)
   - [cargo-clippy](#cargo-clippy)
   - [cargo-fmt](#cargo-fmt)
@@ -38,6 +39,7 @@ repos:
     hooks:
       # See below for hook documentation, in particular the binaries you need
       # to install for each hook.
+      - id: cargo-audit
       - id: cargo-check
       - id: cargo-clippy
       - id: cargo-fmt
@@ -52,7 +54,7 @@ Install the `pre-commit` script:
 pre-commit install --install-hooks
 ```
 
-If you're using `check-tag-version` you'll also need to run:
+If you're using `cargo-audit` or `check-tag-version` you'll also need to run:
 
 ```console
 pre-commit install --hook-type pre-push
@@ -72,6 +74,17 @@ so these hooks don't support them because I have no way to test the config. PRs
 adding workspaces support are welcome.
 
 ## Hooks
+
+### cargo-audit
+
+Runs [cargo audit](https://crates.io/crates/cargo-audit) as a *pre-push* hook,
+not as a *pre-commit* hook.
+
+Install with:
+
+```shell
+cargo +stable install audit --locked
+```
 
 ### cargo-check
 
